@@ -4,13 +4,13 @@ Versions use the product version in Cargo SemVer form (`0.0.3-beta.1` is product
 
 ## 0.0.3-beta.1 (unreleased)
 
-- Engine pinned to intentumdiff-core `1c4bdbc` (core #312 review completeness, #320 number
-  respellings, #321 native Python operator ids, #323 Windows ARM64 PowerShell component).
-  The bundled parser components come from the reviewed intentumdiff-python `0.0.3b1` wheel
-  built at the same core `1c4bdbc` (python `99aeb3e`, CI run 44279129426, artifact
-  14421310046, wheel sha256 `42f473ae…34ec`), which stages the registry `eb02686`
-  (registry #20/#21) parser components. `require_matching_native_core` checks that the
-  native binary and the wheel were built from the same core.
+- Engine pinned to intentumdiff-core `97bb60c` (adds core #316/#166 rename fixes, #314 typed
+  parse errors on incomplete input, and terraform-parser#4 repeated blocks to #312, #320,
+  #321 and #323). The bundled parser components come from the reviewed intentumdiff-python
+  `0.0.3b2` wheel built at the same core `97bb60c` (python `0428504`, CI run 46212183468,
+  artifact 15291472606, wheel sha256 `af0358a9…e29c`), which stages registry `187eded`
+  (registry #23/#24: the CMake and JSON parser fixes). `require_matching_native_core` checks
+  that the native binary and the wheel were built from the same core.
 - Review frames forward core #252's `completeness`, `incomplete` (including the sanitised
   `report`) and `metadata.equivalence_proof` verbatim: `diff.diff` and every
   `review.commit_diff.file_diffs[]` entry. Additive within protocol v2; the envelope is
