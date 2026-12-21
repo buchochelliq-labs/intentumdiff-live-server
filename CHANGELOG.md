@@ -4,12 +4,12 @@ Versions use the product version in Cargo SemVer form (`0.0.3-beta.1` is product
 
 ## 0.0.3-beta.1 (unreleased)
 
-- Engine pinned to intentumdiff-core `97bb60c` (adds core #316/#166 rename fixes, #314 typed
-  parse errors on incomplete input, and terraform-parser#4 repeated blocks to #312, #320,
-  #321 and #323). The bundled parser components come from the reviewed intentumdiff-python
-  `0.0.3b2` wheel built at the same core `97bb60c` (python `0428504`, CI run 46212183468,
-  artifact 15291472606, wheel sha256 `af0358a9…e29c`), which stages registry `187eded`
-  (registry #23/#24: the CMake and JSON parser fixes). `require_matching_native_core` checks
+- Engine pinned to intentumdiff-core `05bbdab` (core #354, #362 to #367: named rewrites,
+  signature headers, keyed value updates, edits reported once, block swaps as moves), the
+  same core as intentumdiff-python `0.0.3b5`. The bundled parser components come from that
+  published `0.0.3b5` wheel (python `72aab97`, CI run 50761148233, artifact 17423442056,
+  wheel sha256 `677e19a1…3dec`), which stages registry `62e0833` (MetaForge, and the
+  re-pinned Dart, Groovy, Odin and T-SQL parsers). `require_matching_native_core` checks
   that the native binary and the wheel were built from the same core.
 - Review frames forward core #252's `completeness`, `incomplete` (including the sanitised
   `report`) and `metadata.equivalence_proof` verbatim: `diff.diff` and every
