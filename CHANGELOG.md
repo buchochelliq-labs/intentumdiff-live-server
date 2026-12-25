@@ -4,13 +4,14 @@ Versions use the product version in Cargo SemVer form (`0.0.3-beta.1` is product
 
 ## 0.0.3-beta.1 (unreleased)
 
-- Engine pinned to intentumdiff-core `05bbdab` (core #354, #362 to #367: named rewrites,
-  signature headers, keyed value updates, edits reported once, block swaps as moves), the
-  same core as intentumdiff-python `0.0.3b5`. The bundled parser components come from that
-  published `0.0.3b5` wheel (python `72aab97`, CI run 50761148233, artifact 17423442056,
-  wheel sha256 `677e19a1…3dec`), which stages registry `62e0833` (MetaForge, and the
-  re-pinned Dart, Groovy, Odin and T-SQL parsers). `require_matching_native_core` checks
-  that the native binary and the wheel were built from the same core.
+- Engine pinned to intentumdiff-core `357dee9`, the same core as intentumdiff-python
+  `0.0.3b6`. The bundled parser components come from that `0.0.3b6` wheel (python `89d813b`,
+  CI run 51670166030, artifact 17806165837, wheel sha256 `9f944b59…9b58`).
+  `require_matching_native_core` checks that the native binary and the wheel were built from
+  the same core.
+- `impact` and `rename_check` are served, so the VS Code Impact view and "Check for leftover
+  uses" work without Python. Core answers every operation that this server does not run
+  itself, so it no longer advertises operations and then refuses them.
 - Review frames forward core #252's `completeness`, `incomplete` (including the sanitised
   `report`) and `metadata.equivalence_proof` verbatim: `diff.diff` and every
   `review.commit_diff.file_diffs[]` entry. Additive within protocol v2; the envelope is

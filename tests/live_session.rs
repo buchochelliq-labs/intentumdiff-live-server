@@ -1056,3 +1056,34 @@ fn review_frames_forward_each_file_completeness_verbatim() {
         assert_eq!(completeness_fields(&served), completeness_fields(&by_name(&core, name)), "{name}");
     }
 }
+
+#[test]
+fn native_impact_lists_the_files_a_changed_function_reaches() {
+    let wasm_dir = find_wasm_dir().expect("verified parser manifest is required");
+    assert!(git_available(), "git required");
+    let repo = unique_temp_dir();
+    git(&repo, &["init"]);
+    git(&repo, &["config", "user.email", "t@example.com"]);
+    git(&repo, &["config", "user.name", "T"]);
+    std::fs::write(repo.join("prices.py"), "def total(a, b):\n    return a + b\n").unwrap();
+    std::fs::write(
+        repo.join("shop.py"),
+        "from prices import total\n\n\ndef checkout():\n    return total(1, 2)\n",
+    )
+    .unwrap();
+    git(&repo, &["add", "."]);
+    git(&repo, &["commit", "-m", "baseline"]);
+    std::fs::write(repo.join("prices.py"), "def total(a, b, tax):\n    return a + b + tax\n").unwrap();
+
+    let mut session = spawn(env!("CARGO_BIN_EXE_intentumdiff-live-server"), &repo, &wasm_dir);
+    assert_eq!(session.recv()["op"], "ready");
+    session.send(&json!({"op": "impact", "seq": 11}));
+    let response = session.recv();
+    assert_eq!(response["op"], "impact", "{response}");
+    assert_eq!(response["seq"], 11, "{response}");
+    assert_eq!(response["ok"], true, "{response}");
+    assert!(response["result"].to_string().contains("shop.py"), "{response}");
+    drop(session.stdin);
+    assert!(session.child.wait().unwrap().success());
+    let _ = std::fs::remove_dir_all(repo);
+}
