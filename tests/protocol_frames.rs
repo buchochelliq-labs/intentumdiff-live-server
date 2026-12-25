@@ -254,3 +254,42 @@ fn cancel_acknowledges_without_claiming_an_interrupt_and_the_session_continues()
     assert_eq!(responses[4]["seq"], 7);
     assert_eq!(responses[4]["ok"], true);
 }
+
+#[test]
+fn every_advertised_operation_is_served() {
+    let hello = single(json!({"op": "hello", "seq": 1, "protocol_version": 2}));
+    let ready = &hello["capabilities"];
+    let operations = ready["operations"].as_array().expect("advertised operations").clone();
+    assert!(operations.contains(&json!("impact")), "{ready}");
+    assert!(operations.contains(&json!("rename_check")), "{ready}");
+    for op in operations {
+        let response = single(json!({"op": op, "seq": 4}));
+        assert_eq!(response["seq"], 4, "{op}: {response}");
+        assert_ne!(response["error"]["code"], "invalid_op", "{op}: {response}");
+    }
+}
+
+#[test]
+fn an_unknown_operation_is_refused_and_the_session_continues() {
+    let mut input = line(json!({"op": "nope", "seq": 5}));
+    input.extend(hello_line(6));
+    let (responses, output) = session(&input);
+    assert!(output.status.success());
+    assert_eq!(responses.len(), 2, "{responses:?}");
+    assert_eq!(responses[0]["error"]["code"], "invalid_op", "{responses:?}");
+    assert_eq!(responses[0]["seq"], 5);
+    assert_eq!(responses[1]["ok"], true);
+}
+
+#[test]
+fn rename_check_answers_from_the_facts_it_is_given() {
+    let response = single(json!({
+        "op": "rename_check", "seq": 7, "old_name": "total", "new_name": "sum",
+        "references": {"found": 3, "includes_declaration": true},
+        "places": [{"definitions": ["def sum(items):"]}, {"definitions": []}]
+    }));
+    assert_eq!(response["op"], "rename_check", "{response}");
+    assert_eq!(response["ok"], true, "{response}");
+    assert_eq!(response["result"]["confirmed_uses"], 2, "{response}");
+    assert_eq!(response["result"]["places"].as_array().map(Vec::len), Some(2), "{response}");
+}

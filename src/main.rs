@@ -342,21 +342,6 @@ fn main() {
                     "interrupted": false,
                 }),
             ),
-            "asset_diff" => {
-                let response = proto::live_handle_asset_diff_impl(&repo, &default_ref, &line, seq);
-                match parse_json(&response) {
-                    Some(value) => write_line(&mut out, &value),
-                    None => write_line(
-                        &mut out,
-                        &error_response(
-                            seq,
-                            "asset_error",
-                            "engine returned invalid JSON",
-                            "asset_diff",
-                        ),
-                    ),
-                }
-            }
             "diff" => {
                 let parsed = match proto::live_parse_diff_request_impl(&line, &default_ref) {
                     Ok(p) => p,
@@ -564,10 +549,15 @@ fn main() {
                     }
                 }
             }
-            other => write_line(
-                &mut out,
-                &error_response(seq, "invalid_op", &format!("unknown op: {other}"), "error"),
-            ),
+            // Core answers every other operation it advertises, and refuses unknown ones, so
+            // this server cannot advertise an operation it does not serve.
+            other => {
+                let response = proto::live_handle_request_impl(&repo, &default_ref, &line, seq);
+                let response = parse_json(&response).unwrap_or_else(|| {
+                    error_response(seq, "engine_error", "engine returned invalid JSON", other)
+                });
+                write_line(&mut out, &response);
+            }
         }
     }
 }

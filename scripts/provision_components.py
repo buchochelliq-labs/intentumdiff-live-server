@@ -14,12 +14,12 @@ import urllib.parse
 import zipfile
 
 IDENTITY = {
-    "python_commit": "72aab9714b9d71ef84c94818f41fffbb97ea9c64",
-    "component_core_commit": "05bbdab9445f88996754cc39d41a43ac5186af0f",
-    "wheel_sha256": "677e19a1bf3befeb25ec39000c147f4987dab252fe58327c11e986f8aeaf3dec",
-    "artifact_id": 17423442056,
-    "archive_sha256": "531cd68572bb0a6899f020fce907ca57290af1c327db86282bda96dc1a4c630e",
-    "workflow_run": 50761148233,
+    "python_commit": "89d813be94c98449268ff47657b19a0220d6141e",
+    "component_core_commit": "357dee953cec5c5cf54fe1bb110c6ff8349ab2a8",
+    "wheel_sha256": "9f944b59621f826db42cb637f2aeae37270752fd7557cd49858c0db364569b58",
+    "artifact_id": 17806165837,
+    "archive_sha256": "86703020a645b0206c528648f764ee4823c4532ebcf4280b6a86a56adccb066a",
+    "workflow_run": 51670166030,
 }
 
 
@@ -34,7 +34,7 @@ def require_matching_native_core(native_core_rev: str) -> None:
 
 # GitHub PR CI tests the synthetic merge tree, not the branch head.
 # Its evidence/python-tested-commit.txt MUST match IDENTITY.python_commit.
-EXPECTED_WHEEL_PATH = "dist/intentumdiff_python-0.0.3b5-py3-none-manylinux_2_39_x86_64.whl"
+EXPECTED_WHEEL_PATH = "dist/intentumdiff_python-0.0.3b6-py3-none-manylinux_2_39_x86_64.whl"
 
 
 def extract_verified_ci_wheel(data: bytes) -> bytes:

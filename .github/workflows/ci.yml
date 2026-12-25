@@ -54,8 +54,8 @@ jobs:
           import tomllib
           from scripts.provision_components import require_matching_native_core
 
-          core = "05bbdab9445f88996754cc39d41a43ac5186af0f"
-          expected_lock_sha256 = "5f21fe448bc395e0a673c86b0fa17d2427e5fdcaf810daad2119d6fe41895720"
+          core = "357dee953cec5c5cf54fe1bb110c6ff8349ab2a8"
+          expected_lock_sha256 = "b0a09e3fd0be6cdc83b27cb3e4e3b229a4585c43764525d45049d784e7533db6"
           manifest = tomllib.loads(Path("Cargo.toml").read_text())
           actual_rev = manifest["dependencies"]["intentumdiff-rust-core"]["rev"]
           assert actual_rev == core, f"unexpected Rust Core manifest revision: {actual_rev}"
